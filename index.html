@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VICE CITY INSIDER - GTA 6 Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-main: #06040a;
+            --bg-card: #0c0817;
+            --neon-pink: #ff007f;
+            --neon-cyan: #00f0ff;
+            --neon-orange: #ff5500;
+            --text-white: #ffffff;
+            --text-gray: #8b859e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-white);
+            font-family: 'Inter', sans-serif;
+            padding: 30px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .blog-container {
+            width: 100%;
+            max-width: 1400px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .main-header {
+            background-color: var(--bg-card);
+            border: 2px solid var(--neon-pink);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.2);
+        }
+
+        .main-header h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, var(--neon-pink), var(--neon-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .main-header p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .content-layout {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .main-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .blog-card {
+            background-color: var(--bg-card);
+            border: 2px solid var(--neon-pink);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.1);
+        }
+
+        .card-main-content {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 25px;
+        }
+
+        .card-image-box {
+            width: 100%;
+            height: 210px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .card-image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-info-box {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-info-box h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+            margin-bottom: 5px;
+        }
+
+        .card-author {
+            font-size: 0.8rem;
+            color: var(--neon-orange);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .card-info-box p.excerpt {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .interaction-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .action-button {
+            background: none;
+            color: var(--text-white);
+            border: 1px solid var(--text-gray);
+            border-radius: 6px;
+            padding: 8px 24px;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-width: 90px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-like.active { background-color: var(--neon-pink); color: white; border-color: var(--neon-pink); }
+        .btn-comment.active { background-color: var(--neon-cyan); color: #000; border-color: var(--neon-cyan); }
+        .btn-dislike.active { background-color: var(--neon-orange); color: white; border-color: var(--neon-orange); }
+
+        /* Aba de Comentários Oculta */
+        .comments-section {
+            display: none;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            margin-top: 10px;
+        }
+
+        .comment-list {
+            margin-bottom: 15px;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        .comment-item {
+            font-size: 0.9rem;
+            background: rgba(255,255,255,0.03);
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            border-left: 3px solid var(--neon-cyan);
+        }
+
+        .comment-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .comment-form input {
+            flex: 1;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid var(--text-gray);
+            border-radius: 6px;
+            padding: 8px 12px;
+            color: white;
+        }
+
+        .comment-form button {
+            background: var(--neon-cyan);
+            color: black;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .sidebar-area {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .sidebar-widget {
+            background-color: var(--bg-card);
+            border: 2px solid var(--neon-orange);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 0 15px rgba(255, 85, 0, 0.1);
+        }
+
+        .widget-title {
+            font-size: 0.85rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .author-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+
+        .author-avatar {
+            width: 45px;
+            height: 45px;
+            background-color: #251a4a;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--neon-pink);
+            border: 1px solid var(--neon-pink);
+        }
+
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            text-align: center;
+            gap: 10px;
+        }
+
+        .counter-number {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--neon-pink);
+        }
+
+        .counter-label {
+            font-size: 0.65rem;
+            color: var(--text-gray);
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 1024px) {
+            .content-layout { grid-template-columns: 1fr; }
+            .card-main-content { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="blog-container">
+        
+        <header class="main-header">
+            <h1>Vice City Insider</h1>
+            <p>Novidades Oficiais de GTA VI</p>
+        </header>
+
+        <div class="content-layout">
+            
+            <main class="main-feed">
+                
+                <article class="blog-card">
+                    <div class="card-main-content">
+                        <div class="card-image-box">
+                        <img src="imagem1.png" alt="GTA 6 Imagem 1">
+                        </div>
+                        <div class="card-info-box">
+                            <div>
+                                <h2>A Nova Evolução Gráfica de Vice City</h2>
+                                <div class="card-author">Por: Kauan Cabral</div>
+                                <p class="excerpt">A nova inteligência artificial e os sistemas de renderização avançados transformam completamente a iluminação global e os reflexos em tempo real pelas ruas de Leonida.</p>
+                            </div>
+                            <div class="interaction-row">
+                                <button class="action-button btn-like" onclick="toggleLike(this)"><i class="fa-regular fa-thumbs-up"></i> <span>0</span></button>
+                                <button class="action-button btn-comment" onclick="toggleComments(this)"><i class="fa-regular fa-comment"></i> Comentar</button>
+                                <button class="action-button btn-dislike" onclick="toggleDislike(this)"><i class="fa-regular fa-thumbs-down"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="comments-section">
+                        <div class="comment-list"></div>
+                        <form class="comment-form" onsubmit="enviarComentario(event, this)">
+                            <input type="text" placeholder="Escreva seu comentário..." required>
+                            <button type="submit">Enviar</button>
+                        </form>
+                    </div>
+                </article>
+
+                <article class="blog-card">
+                    <div class="card-main-content">
+                        <div class="card-image-box">
+                            <img src="imagem2.png" alt="GTA 6 Imagem 2">
+                        </div>
+                        <div class="card-info-box">
+                            <div>
+                                <h2>Vazamentos sobre o Tamanho do Mapa</h2>
+                                <div class="card-author">Por: Kauan Cabral</div>
+                                <p class="excerpt">Análises detalhadas da comunidade sugerem que o mapa de Leonida cobrirá múltiplas cidades e áreas rurais massivas inspiradas na Flórida.</p>
+                            </div>
+                            <div class="interaction-row">
+                                <button class="action-button btn-like" onclick="toggleLike(this)"><i class="fa-regular fa-thumbs-up"></i> <span>0</span></button>
+                                <button class="action-button btn-comment" onclick="toggleComments(this)"><i class="fa-regular fa-comment"></i> Comentar</button>
+                                <button class="action-button btn-dislike" onclick="toggleDislike(this)"><i class="fa-regular fa-thumbs-down"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="comments-section">
+                        <div class="comment-list"></div>
+                        <form class="comment-form" onsubmit="enviarComentario(event, this)">
+                            <input type="text" placeholder="Escreva seu comentário..." required>
+                            <button type="submit">Enviar</button>
+                        </form>
+                    </div>
+                </article>
+
+                <article class="blog-card">
+                    <div class="card-main-content">
+                        <div class="card-image-box">
+                            <img src="imagem3.png" alt="GTA 6 Imagem 3">
+                        </div>
+                        <div class="card-info-box">
+                            <div>
+                                <h2>Sistema de Protagonistas Lucia e Jason</h2>
+                                <div class="card-author">Por: Kauan Cabral</div>
+                                <p class="excerpt">A dinâmica inspirada em Bonnie e Clyde promete missões totalmente unificadas e suporte avançado de IA tática integrada nas rotas de fuga.</p>
+                            </div>
+                            <div class="interaction-row">
+                                <button class="action-button btn-like" onclick="toggleLike(this)"><i class="fa-regular fa-thumbs-up"></i> <span>0</span></button>
+                                <button class="action-button btn-comment" onclick="toggleComments(this)"><i class="fa-regular fa-comment"></i> Comentar</button>
+                                <button class="action-button btn-dislike" onclick="toggleDislike(this)"><i class="fa-regular fa-thumbs-down"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="comments-section">
+                        <div class="comment-list"></div>
+                        <form class="comment-form" onsubmit="enviarComentario(event, this)">
+                            <input type="text" placeholder="Escreva seu comentário..." required>
+                            <button type="submit">Enviar</button>
+                        </form>
+                    </div>
+                </article>
+
+            </main>
+
+            <aside class="sidebar-area">
+                <div class="sidebar-widget">
+                    <div class="widget-title">Sobre o Autor</div>
+                    <div class="author-profile">
+                        <div class="author-avatar"><i class="fa-solid fa-user"></i></div>
+                        <div class="author-name">Kauan Cabral</div>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--text-gray); line-height: 1.4;">Escritor oficial dedicado ao ecossistema de dados técnicos, novidades e atualizações sobre Grand Theft Auto VI.</p>
+                </div>
+
+                <div class="sidebar-widget">
+                    <div class="widget-title">Próximo Anúncio Oficial</div>
+                    <div class="countdown-grid">
+                        <div><div class="counter-number">18</div><div class="counter-label">Dias</div></div>
+                        <div><div class="counter-number">15</div><div class="counter-label">Horas</div></div>
+                        <div><div class="counter-number">46</div><div class="counter-label">Min</div></div>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+
+    <script>
+        // Lógica Interativa dos Botões (Clique Único ativa / Clique Novo desativa)
+        function toggleLike(btn) {
+            const span = btn.querySelector('span');
+            if (btn.classList.contains('active')) {
+                btn.classList.remove('active');
+                span.textContent = parseInt(span.textContent) - 1;
+            } else {
+                btn.classList.add('active');
+                span.textContent = parseInt(span.textContent) + 1;
+                // Desativa dislike se estiver ativo
+                const dislikeBtn = btn.parentElement.querySelector('.btn-dislike');
+                if(dislikeBtn.classList.contains('active')) toggleDislike(dislikeBtn);
+            }
+        }
+
+        function toggleDislike(btn) {
+            if (btn.classList.contains('active')) {
+                btn.classList.remove('active');
+            } else {
+                btn.classList.add('active');
+                // Desativa like se estiver ativo
+                const likeBtn = btn.parentElement.querySelector('.btn-like');
+                if(likeBtn.classList.contains('active')) toggleLike(likeBtn);
+            }
+        }
+
+        function toggleComments(btn) {
+            const card = btn.closest('.blog-card');
+            const targetSection = card.querySelector('.comments-section');
+            if (btn.classList.contains('active')) {
+                btn.classList.remove('active');
+                targetSection.style.display = 'none';
+            } else {
+                btn.classList.add('active');
+                targetSection.style.display = 'block';
+            }
+        }
+
+        function enviarComentario(event, form) {
+            event.preventDefault();
+            const input = form.querySelector('input');
+            const list = form.parentElement.querySelector('.comment-list');
+            
+            if(input.value.trim() !== "") {
+                const item = document.createElement('div');
+                item.classList.add('comment-item');
+                item.innerHTML = `<strong>Anônimo:</strong> ${input.value}`;
+                list.appendChild(item);
+                input.value = "";
+            }
+        }
+    </script>
+</body>
+</html>
